@@ -1,4 +1,18 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/field", "destination": "/about", "permanent": true },
+    { "source": "/field.html", "destination": "/about", "permanent": true },
+    { "source": "/distinctionary", "destination": "/about", "permanent": true },
+    { "source": "/distinctionary.html", "destination": "/about", "permanent": true },
+    { "source": "/members", "destination": "/about#team", "permanent": true },
+    { "source": "/members.html", "destination": "/about#team", "permanent": true },
+    { "source": "/nature-immersion", "destination": "/young-explorers", "permanent": true },
+    { "source": "/nature-immersion.html", "destination": "/young-explorers", "permanent": true },
+    { "source": "/mentorship", "destination": "/join-the-team", "permanent": true },
+    { "source": "/mentorship.html", "destination": "/join-the-team", "permanent": true },
+    { "source": "/guide", "destination": "/", "permanent": true },
+    { "source": "/guide.html", "destination": "/", "permanent": true }
+  ]
 }

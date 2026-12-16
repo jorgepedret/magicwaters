@@ -2,10 +2,18 @@ var header = document.querySelector('.site-header');
 var toggle = document.querySelector('.nav-toggle');
 var nav = document.querySelector('.main-nav');
 
+// Two thresholds, not one. A single cutoff lets the header flip back and forth around it.
+var headerCompact = false;
 function onScroll(){
   if (!header) return;
-  if (window.scrollY > 30) header.classList.add('scrolled');
-  else header.classList.remove('scrolled');
+  var y = window.scrollY;
+  if (!headerCompact && y > 40) {
+    headerCompact = true;
+    header.classList.add('scrolled');
+  } else if (headerCompact && y < 10) {
+    headerCompact = false;
+    header.classList.remove('scrolled');
+  }
 }
 onScroll();
 window.addEventListener('scroll', onScroll, {passive:true});
@@ -24,6 +32,30 @@ if (toggle && nav) {
     });
   });
 }
+
+// Forms with data-mailto open the visitor's email app with the message filled in.
+// This is a stand-in until a hosted form (Kit, Jotform, Google Forms) is connected.
+document.querySelectorAll('form[data-mailto]').forEach(function(form){
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var address = form.getAttribute('data-mailto');
+    var subject = form.getAttribute('data-subject') || 'Message from magicwaters.org';
+    var lines = [];
+    form.querySelectorAll('[name]').forEach(function(field){
+      var value = (field.value || '').trim();
+      if (!value) return;
+      var label = field.getAttribute('data-label') || field.name;
+      lines.push(field.tagName === 'TEXTAREA' ? '\n' + label + ':\n' + value : label + ': ' + value);
+    });
+    var status = form.querySelector('.form-status');
+    if (status) {
+      status.textContent = 'Your email app should open with your message ready to send. If it does not, email us at ' + address + '.';
+    }
+    window.location.href = 'mailto:' + address +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(lines.join('\n'));
+  });
+});
 
 function scrollToHashTarget(){
   if (!location.hash) return;

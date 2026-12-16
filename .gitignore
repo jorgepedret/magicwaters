@@ -9,3 +9,5 @@ assets/photos/*.jpeg
 assets/photos/*.JPG
 assets/photos/*.HEIC
 !assets/photos/web/
+.vercel
+.env*
